@@ -44,8 +44,8 @@ Przepisy sprawdzono w październiku 2026 r. Wartości liczbowe są w obiekcie `C
 
 ### Uruchomienie
 
-- **GitHub Pages (bezpłatny hosting):** *Settings → Pages → Build and deployment → Source: Deploy from a branch* → wybierz gałąź z plikiem `index.html` i folder `/ (root)` → *Save*. Po 1–2 minutach strona będzie dostępna pod adresem `https://<użytkownik>.github.io/<nazwa-repozytorium>/`.
-- **Lokalnie:** otwórz `index.html` w przeglądarce albo w folderze projektu uruchom `python3 -m http.server 8000` i otwórz `http://localhost:8000/`.
+- **Produkcja:** https://ewidencjasprzedazy.pl – Cloudflare Pages wdraża automatycznie gałąź `main` (pliki serwowane z katalogu głównego repozytorium; nagłówki bezpieczeństwa w `_headers`).
+- **Lokalnie:** w folderze projektu uruchom `python3 -m http.server 8000` i otwórz `http://localhost:8000/`.
 
 Wszystkie pliki (także Chart.js i pdfmake) są serwowane z tej samej domeny – strona nie ładuje niczego z zewnętrznych CDN.
 
@@ -56,16 +56,17 @@ To jedyny plik, który trzeba edytować:
 ```js
 window.DN_CONFIG = {
   AFFILIATES: [
-    { name: 'inFakt', url: 'https://TWOJ-LINK-PARTNERSKI', text: 'Rejestracja firmy i księgowość online' },
-    { name: 'ifirma', url: 'https://TWOJ-LINK-PARTNERSKI', text: 'Księgowość internetowa dla JDG' }
+    { id: 'fakturownia', text: 'Przekraczasz limit? Program do faktur – Fakturownia', url: '' },
+    { id: 'ifirma', text: 'Księgowość online po założeniu firmy – ifirma', url: '' }
   ],
-  BUYCOFFEE_URL: 'https://buycoffee.to/twoja-nazwa'
+  BUYCOFFEE_URL: ''
 };
 ```
 
+- Linki pokazują się tylko pod wynikiem limitu, w ramce „Gdy przekroczysz limit” (maks. 2), z `rel="sponsored noopener"` i etykietą „link partnerski / reklama”. Wpis z pustym `url` nie jest pokazywany.
+
 - Akceptowane są tylko adresy `https://`; `BUYCOFFEE_URL` tylko `https://buycoffee.to/...`. Inne wartości są ignorowane.
 - Błąd składni w tym pliku nie psuje strony – znikają tylko linki partnerskie i przycisk BuyCoffee.
-- Linki partnerskie pojawiają się w karcie „Ścieżka JDG” (od 85% limitu) z `rel="sponsored"` i informacją o linku partnerskim w stopce. Pusta lista `[]` ukrywa sekcję.
 - Przycisk BuyCoffee (BLIK) pojawia się w stopce i w oknie po pobraniu PDF (raz na sesję). Pusty adres ukrywa przyciski.
 
 ### Budowanie i kontrola bezpieczeństwa
@@ -86,7 +87,11 @@ assets/app.js              logika aplikacji
 assets/config.js           linki partnerskie i BuyCoffee (edytuj tylko ten plik)
 assets/app.css             skompilowany Tailwind CSS
 vendor/                    Chart.js 4.5.1 i pdfmake 0.2.23 (+ licencje, SHA256SUMS)
-favicon.svg, robots.txt
+kontakt.html               kontakt i reklama (jedyne miejsce z numerem telefonu)
+404.html                   strona błędu (wyłącza przekierowanie SPA w Cloudflare Pages)
+sitemap.xml, robots.txt, llms.txt, .well-known/security.txt
+_headers                   nagłówki HTTP dla Cloudflare Pages (CSP, typy plików)
+favicon.svg
 SECURITY.md                zabezpieczenia i zgłaszanie podatności
 package.json, package-lock.json, tailwind.config.js, scripts/
 ```

@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; manifest-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types dn-loader; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types dn-loader; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Działalność nierejestrowana 2026 – kalkulator limitu 10 813,50 zł, ewidencja sprzedaży i rachunek PDF</title>
@@ -13,9 +13,14 @@
 <meta property="og:locale" content="pl_PL">
 <meta property="og:title" content="Kalkulator i Ewidencja Działalności Nierejestrowanej 2026">
 <meta property="og:description" content="Limit kwartalny 10 813,50 zł, ewidencja sprzedaży, rachunek PDF, kasa fiskalna, KSeF i PIT-36 – bezpłatnie, w przeglądarce.">
+<meta property="og:url" content="https://ewidencjasprzedazy.pl/">
+<meta property="og:site_name" content="ewidencjasprzedazy.pl">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/app.css">
+<meta name="twitter:title" content="Kalkulator i Ewidencja Działalności Nierejestrowanej 2026">
+<meta name="twitter:description" content="Limit kwartalny 10 813,50 zł, ewidencja sprzedaży, rachunek PDF, kasa fiskalna, KSeF i PIT-36 – bezpłatnie, w przeglądarce.">
+<link rel="canonical" href="https://ewidencjasprzedazy.pl/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
 
 <script type="application/ld+json">
 {
@@ -73,25 +78,24 @@
   ]
 }
 </script>
-<script defer src="vendor/chart.umd.min.js"></script>
-<script defer src="assets/config.js"></script>
-<script defer src="assets/app.js"></script>
+<script defer src="/assets/config.js"></script>
+<script defer src="/assets/app.js"></script>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
+<body class="bg-white text-slate-800 antialiased">
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:shadow">Przejdź do treści</a>
 
 <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-  <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2">
-    <a href="#top" class="flex shrink-0 items-center gap-2 font-semibold text-teal-800">
+  <div class="mx-auto flex max-w-5xl items-center gap-2 px-4">
+    <a href="#top" aria-label="ewidencjasprzedazy.pl – początek strony" class="flex min-h-11 shrink-0 items-center gap-2 py-2 font-semibold text-slate-900">
       <svg aria-hidden="true" viewBox="0 0 32 32" class="h-7 w-7"><rect width="32" height="32" rx="7" fill="#0f766e"/><path d="M9 22V10h4.5a6 6 0 0 1 0 12zm3-3h1.4a3 3 0 0 0 0-6H12z" fill="#fff"/><path d="M20 22V10h2.6l3.4 6.6V10H28v12h-2.4L22 15.2V22z" fill="#fff" opacity=".85"/></svg>
-      <span>DN&nbsp;2026</span>
+      <span class="hidden sm:inline">ewidencjasprzedazy.pl</span>
     </a>
-    <nav aria-label="Sekcje strony" class="flex flex-1 gap-1 overflow-x-auto whitespace-nowrap text-sm">
-      <a class="navlink" href="#ewidencja">Ewidencja i limit</a>
+    <nav aria-label="Sekcje strony" class="flex min-w-0 flex-1 overflow-x-auto whitespace-nowrap text-sm sm:justify-end">
+      <a class="navlink" href="#ewidencja">Limit i ewidencja</a>
+      <a class="navlink" href="#dokumenty">Rachunek PDF</a>
       <a class="navlink" href="#weryfikator">Kasa / VAT</a>
-      <a class="navlink" href="#dokumenty">PDF</a>
       <a class="navlink" href="#pit">PIT-36</a>
-      <a class="navlink" href="#kasa-ksef">Limity kasy i KSeF</a>
+      <a class="navlink" href="#kasa-ksef">KSeF</a>
       <a class="navlink" href="#zasady">Zasady 2026</a>
       <a class="navlink" href="#faq">FAQ</a>
     </nav>
@@ -101,39 +105,32 @@
 <main id="main">
 
 <noscript>
-  <p class="mx-auto max-w-6xl px-4 py-3 text-sm text-red-800">Kalkulator wymaga włączonej obsługi JavaScript. Zasady 2026 i FAQ poniżej są dostępne bez niej.</p>
+  <p class="mx-auto max-w-5xl px-4 py-3 text-sm text-red-800">Kalkulator wymaga włączonej obsługi JavaScript. Zasady 2026 i FAQ poniżej są dostępne bez niej.</p>
 </noscript>
 
 <!-- ============ NAGŁÓWEK ============ -->
-<section id="top" class="border-b border-slate-200 bg-white">
-  <div class="mx-auto max-w-6xl px-4 py-8 sm:py-10">
-    <p class="text-sm font-medium text-teal-700">Stan prawny: 2026 r. · Bezpłatnie · Bez zakładania konta</p>
-    <h1 class="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Kalkulator i Ewidencja Działalności Nierejestrowanej 2026
-      <span class="mt-1 block text-lg font-semibold text-slate-600 sm:text-xl">(Limit Kwartalny 10 813,50 zł + Generator Rachunków i Ewidencji PDF)</span></h1>
-    <p class="mt-3 max-w-3xl text-slate-600">Od 1 stycznia 2026 r. limit działalności nierejestrowanej liczy się <strong>kwartalnie</strong>: 225% minimalnego wynagrodzenia (4806 zł), czyli <strong>10 813,50 zł przychodu należnego</strong> w każdym kwartale. Zapisuj sprzedaż, pilnuj limitu, sprawdź obowiązek kasy fiskalnej, VAT i KSeF, a ewidencję i rachunek pobierz w PDF.</p>
-    <dl class="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-      <div class="rounded-xl border border-teal-200 bg-teal-50 p-3">
-        <dt class="text-xs font-medium text-teal-800">Limit na kwartał</dt>
-        <dd class="text-lg font-bold tabular-nums text-teal-900">10 813,50 zł</dd>
-        <dd class="text-xs text-teal-800">225% × 4806 zł, przychód należny</dd>
-      </div>
-      <div class="rounded-xl border border-red-200 bg-red-50 p-3">
-        <dt class="text-xs font-medium text-red-800">Po przekroczeniu</dt>
-        <dd class="text-lg font-bold text-red-900">7 dni</dd>
-        <dd class="text-xs text-red-800">na wniosek o wpis do CEIDG</dd>
-      </div>
-      <div class="rounded-xl border border-amber-200 bg-amber-50 p-3">
-        <dt class="text-xs font-medium text-amber-800">Kasa fiskalna</dt>
-        <dd class="text-lg font-bold tabular-nums text-amber-900">20 000 zł</dd>
-        <dd class="text-xs text-amber-800">rocznie, sprzedaż dla osób prywatnych</dd>
-      </div>
-      <div class="rounded-xl border border-violet-200 bg-violet-50 p-3">
-        <dt class="text-xs font-medium text-violet-800">Zwolnienie z VAT</dt>
-        <dd class="text-lg font-bold tabular-nums text-violet-900">240 000 zł</dd>
-        <dd class="text-xs text-violet-800">limit zwolnienia podmiotowego w 2026 r.</dd>
-      </div>
+<section id="top" class="border-b border-slate-200">
+  <div class="mx-auto max-w-5xl px-4 pb-10 pt-8 sm:pb-14 sm:pt-14">
+    <p class="text-sm font-medium text-teal-800">Stan prawny: 2026 r. · Bezpłatnie · Bez zakładania konta</p>
+    <h1 class="mt-3 max-w-3xl text-[1.75rem] font-semibold leading-tight tracking-tight text-slate-900 sm:text-5xl">Kalkulator i Ewidencja Działalności Nierejestrowanej 2026
+      <span class="mt-2 block text-base font-normal leading-snug tracking-normal text-slate-600 sm:text-xl">(Limit Kwartalny 10 813,50 zł + Generator Rachunków i Ewidencji PDF)</span></h1>
+    <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-700 sm:text-lg">Sprawdź, czy mieścisz się w limicie <strong class="font-semibold text-slate-900">10 813,50 zł przychodu należnego na kwartał</strong>, prowadź ewidencję sprzedaży i wystaw rachunek PDF. Od 1 stycznia 2026 r. limit liczy się kwartalnie: 225% minimalnego wynagrodzenia (4806 zł).</p>
+    <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <a href="#tx-form" class="btn-primary btn-lg">Sprawdź swój limit</a>
+      <a href="#dokumenty" class="link-quiet">Wystaw rachunek PDF</a>
+    </div>
+    <ol class="mt-10 grid gap-px overflow-hidden rounded-xl border border-slate-200 bg-slate-200 sm:grid-cols-3">
+      <li class="flex gap-3 bg-white p-4"><span class="step-no" aria-hidden="true">1</span><span><span class="block font-semibold text-slate-900">Sprawdź limit</span><span class="block text-sm text-slate-600">Wpisz sprzedaż – zobaczysz, ile zostało w kwartale.</span></span></li>
+      <li class="flex gap-3 bg-white p-4"><span class="step-no" aria-hidden="true">2</span><span><span class="block font-semibold text-slate-900">Prowadź ewidencję</span><span class="block text-sm text-slate-600">Pobierz uproszczoną ewidencję sprzedaży w PDF.</span></span></li>
+      <li class="flex gap-3 bg-white p-4"><span class="step-no" aria-hidden="true">3</span><span><span class="block font-semibold text-slate-900">Wystaw rachunek</span><span class="block text-sm text-slate-600">Rachunek bez VAT A4 z kwotą słownie.</span></span></li>
+    </ol>
+    <dl class="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-4">
+      <div><dt class="text-sm text-slate-600">Limit na kwartał</dt><dd class="text-xl font-semibold tabular-nums text-slate-900">10 813,50 zł</dd><dd class="text-sm text-slate-600">225% × 4806 zł, przychód należny</dd></div>
+      <div><dt class="text-sm text-slate-600">Po przekroczeniu</dt><dd class="text-xl font-semibold text-slate-900">7 dni</dd><dd class="text-sm text-slate-600">na wniosek o wpis do CEIDG</dd></div>
+      <div><dt class="text-sm text-slate-600">Kasa fiskalna</dt><dd class="text-xl font-semibold tabular-nums text-slate-900">20 000 zł</dd><dd class="text-sm text-slate-600">rocznie, sprzedaż dla osób prywatnych</dd></div>
+      <div><dt class="text-sm text-slate-600">Zwolnienie z VAT</dt><dd class="text-xl font-semibold tabular-nums text-slate-900">240 000 zł</dd><dd class="text-sm text-slate-600">limit zwolnienia podmiotowego w 2026 r.</dd></div>
     </dl>
-    <p class="mt-4 flex items-start gap-2 text-sm text-slate-500">
+    <p class="mt-8 flex items-start gap-2 text-sm text-slate-600">
       <svg aria-hidden="true" class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 1a4.5 4.5 0 0 0-4.5 4.5V9H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-.5V5.5A4.5 4.5 0 0 0 10 1Zm3 8V5.5a3 3 0 1 0-6 0V9h6Z" clip-rule="evenodd"/></svg>
       <span>Dane zapisują się wyłącznie w Twojej przeglądarce (localStorage). Nic nie jest wysyłane na serwer. Rób kopię zapasową JSON.</span>
     </p>
@@ -145,42 +142,12 @@
 
 <!-- ============ EWIDENCJA I LIMIT KWARTALNY ============ -->
 <section id="ewidencja" class="scroll-mt-16">
-  <div class="mx-auto max-w-6xl px-4 py-10">
+  <div class="mx-auto max-w-5xl px-4 py-10">
     <h2 class="h2">Interaktywna Uproszczona Ewidencja Sprzedaży 2026 (4 kwartały)</h2>
     <p class="lead">Każda sprzedaż wlicza się do limitu kwartału według daty sprzedaży – także nieopłacona (przychód należny). Żółte ostrzeżenie pojawia się powyżej 9500 zł, czerwony alert po przekroczeniu 10 813,50 zł.</p>
 
-    <div id="quarter-cards" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
-    <div id="alerts" class="mt-6 space-y-3" aria-live="polite"></div>
-
-    <!-- Ścieżka JDG – pokazywana od 85% limitu -->
-    <div id="jdg-card" hidden class="mt-6 rounded-xl border border-indigo-200 bg-indigo-50 p-4 sm:p-5">
-      <h3 class="text-lg font-semibold text-indigo-950">Zbliżasz się do limitu? Ścieżka składek ZUS po założeniu JDG</h3>
-      <p class="mt-1 text-sm text-indigo-900">Po rejestracji jednoosobowej działalności gospodarczej (JDG) możesz przez pierwsze lata płacić niższe składki na ubezpieczenia społeczne. Wpisz planowaną datę rozpoczęcia działalności (po przekroczeniu limitu jest to dzień przekroczenia).</p>
-      <div class="mt-3 max-w-xs">
-        <label class="label text-indigo-950" for="jdg-start">Data rozpoczęcia JDG</label>
-        <input class="input" type="date" id="jdg-start" min="2026-01-01" max="2030-12-31">
-      </div>
-      <ol id="jdg-timeline" class="mt-4 grid gap-3 md:grid-cols-3"></ol>
-      <p class="mt-3 text-xs text-indigo-900">Ulga na start przysługuje, jeśli w ciągu ostatnich 60 miesięcy przed rozpoczęciem nie prowadziłeś(-aś) działalności gospodarczej i nie wykonujesz dla byłego pracodawcy czynności, które wykonywałeś(-aś) na jego rzecz w ramach etatu w bieżącym lub poprzednim roku. Działalność nierejestrowana nie jest działalnością gospodarczą. Przez cały okres płacisz składkę zdrowotną. Mały ZUS Plus wymaga m.in. przychodu z poprzedniego roku do 120 000 zł i prowadzenia działalności co najmniej 60 dni w poprzednim roku.</p>
-      <div id="affiliate-box" class="mt-4"></div>
-    </div>
-
-    <div class="mt-6 grid gap-6 lg:grid-cols-5">
-      <div class="card lg:col-span-3">
-        <h3 class="h3">Przychód należny i otrzymany w kwartałach</h3>
-        <div class="relative mt-3 h-64">
-          <canvas id="q-chart" role="img" aria-label="Wykres przychodu należnego i otrzymanego w kwartałach 2026 na tle limitu 10 813,50 zł"></canvas>
-        </div>
-        <p id="chart-fallback" hidden class="mt-2 text-sm text-slate-500">Wykres jest niedostępny. Pozostałe funkcje działają normalnie.</p>
-      </div>
-      <div class="card lg:col-span-2">
-        <h3 class="h3">Podsumowanie roku 2026</h3>
-        <dl id="year-totals" class="mt-3 divide-y divide-slate-100 text-sm"></dl>
-      </div>
-    </div>
-
     <!-- Formularz -->
-    <form id="tx-form" class="card mt-8" novalidate>
+    <form id="tx-form" class="card mt-8 scroll-mt-20" novalidate>
       <div class="flex flex-wrap items-baseline justify-between gap-2">
         <h3 class="h3" id="tx-form-title">Dodaj sprzedaż do ewidencji</h3>
         <p class="text-xs text-slate-500">Wpis: najpóźniej przed pierwszą sprzedażą następnego dnia.</p>
@@ -248,6 +215,42 @@
       </div>
     </form>
 
+    <div id="quarter-cards" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+    <div id="alerts" class="mt-6 space-y-3" aria-live="polite"></div>
+
+    <!-- Linki partnerskie – tylko pod wynikiem limitu, gdy w assets/config.js jest adres -->
+    <aside id="partner-box" hidden aria-labelledby="partner-title" class="mt-6 rounded-xl border border-slate-200 p-4 sm:p-5">
+      <h3 id="partner-title" class="h3">Gdy przekroczysz limit</h3>
+      <ul id="partner-list" class="mt-3 grid gap-3 sm:grid-cols-2"></ul>
+    </aside>
+
+    <!-- Ścieżka JDG – pokazywana od 85% limitu -->
+    <div id="jdg-card" hidden class="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+      <h3 class="text-lg font-semibold text-slate-900">Zbliżasz się do limitu? Ścieżka składek ZUS po założeniu JDG</h3>
+      <p class="mt-1 text-sm text-slate-700">Po rejestracji jednoosobowej działalności gospodarczej (JDG) możesz przez pierwsze lata płacić niższe składki na ubezpieczenia społeczne. Wpisz planowaną datę rozpoczęcia działalności (po przekroczeniu limitu jest to dzień przekroczenia).</p>
+      <div class="mt-3 max-w-xs">
+        <label class="label text-slate-900" for="jdg-start">Data rozpoczęcia JDG</label>
+        <input class="input" type="date" id="jdg-start" min="2026-01-01" max="2030-12-31">
+      </div>
+      <ol id="jdg-timeline" class="mt-4 grid gap-3 md:grid-cols-3"></ol>
+      <p class="mt-3 text-xs text-slate-700">Ulga na start przysługuje, jeśli w ciągu ostatnich 60 miesięcy przed rozpoczęciem nie prowadziłeś(-aś) działalności gospodarczej i nie wykonujesz dla byłego pracodawcy czynności, które wykonywałeś(-aś) na jego rzecz w ramach etatu w bieżącym lub poprzednim roku. Działalność nierejestrowana nie jest działalnością gospodarczą. Przez cały okres płacisz składkę zdrowotną. Mały ZUS Plus wymaga m.in. przychodu z poprzedniego roku do 120 000 zł i prowadzenia działalności co najmniej 60 dni w poprzednim roku.</p>
+    </div>
+
+    <div class="mt-6 grid gap-6 lg:grid-cols-5">
+      <div class="card lg:col-span-3">
+        <h3 class="h3">Przychód należny i otrzymany w kwartałach</h3>
+        <div class="relative mt-3 h-64">
+          <canvas id="q-chart" role="img" aria-label="Wykres przychodu należnego i otrzymanego w kwartałach 2026 na tle limitu 10 813,50 zł"></canvas>
+        </div>
+        <p id="chart-fallback" hidden class="mt-2 text-sm text-slate-500">Wykres jest niedostępny. Pozostałe funkcje działają normalnie.</p>
+      </div>
+      <div class="card lg:col-span-2">
+        <h3 class="h3">Podsumowanie roku 2026</h3>
+        <dl id="year-totals" class="mt-3 divide-y divide-slate-100 text-sm"></dl>
+      </div>
+    </div>
+
+
     <!-- Tabela -->
     <div class="card mt-6">
       <div class="flex flex-wrap items-end justify-between gap-3">
@@ -269,7 +272,7 @@
           </div>
         </div>
       </div>
-      <div class="-mx-4 mt-3 overflow-x-auto sm:-mx-5">
+      <div class="relative -mx-4 mt-3 overflow-x-auto sm:-mx-5">
         <table class="min-w-full divide-y divide-slate-200 text-sm">
           <thead class="bg-slate-50">
             <tr>
@@ -290,7 +293,7 @@
       </div>
       <div class="mt-4 flex flex-wrap gap-2 border-t border-slate-100 pt-4 no-print">
         <button type="button" class="btn-secondary btn-sm" id="btn-export-json">Kopia zapasowa JSON</button>
-        <label class="btn-secondary btn-sm cursor-pointer">Wczytaj kopię JSON<input type="file" id="input-import-json" accept="application/json,.json" class="sr-only"></label>
+        <label class="btn-secondary btn-sm relative cursor-pointer">Wczytaj kopię JSON<input type="file" id="input-import-json" accept="application/json,.json" class="sr-only"></label>
         <button type="button" class="btn-secondary btn-sm" id="btn-export-csv">Eksport CSV (Excel)</button>
         <button type="button" class="btn-secondary btn-sm" id="btn-demo">Wczytaj przykładowe dane</button>
         <button type="button" class="btn-danger btn-sm" id="btn-clear">Usuń wszystkie dane</button>
@@ -301,91 +304,91 @@
 </section>
 
 <!-- ============ WERYFIKATOR WYKLUCZEŃ ============ -->
-<section id="weryfikator" class="scroll-mt-16 border-y border-slate-200 bg-white">
-  <div class="mx-auto max-w-6xl px-4 py-10">
+<section id="weryfikator" class="scroll-mt-16 border-t border-slate-200">
+  <div class="mx-auto max-w-5xl px-4 py-10">
     <h2 class="h2">Weryfikator Wykluczeń (Czy musisz mieć kasę fiskalną lub VAT od 1. złotówki?)</h2>
     <p class="lead">Zaznacz, co sprzedajesz. Niektóre towary i usługi wymagają kasy fiskalnej od pierwszej sprzedaży osobie prywatnej (§ 4 rozporządzenia Ministra Finansów z 17 grudnia 2024 r., Dz.U. 2024 poz. 1902) albo wyłączają zwolnienie z VAT niezależnie od obrotu (art. 113 ust. 13 ustawy o VAT).</p>
     <div class="mt-6 grid gap-6 lg:grid-cols-5">
       <fieldset class="grid gap-3 lg:col-span-3">
         <legend class="sr-only">Rodzaje sprzedaży</legend>
 
-        <label class="flex gap-3 rounded-xl border border-slate-200 p-4 hover:border-slate-300 has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50/60">
+        <label class="flex gap-3 rounded-xl border border-slate-200 p-4 hover:border-slate-300 has-[:checked]:border-teal-700 has-[:checked]:bg-teal-50">
           <input type="checkbox" class="mt-1 h-4 w-4 shrink-0 accent-teal-700" data-verify="auto-parts" data-kasa="Części i akcesoria do samochodów i motocykli" data-vat="Części i akcesoria do samochodów i motocykli">
           <span>
             <span class="block font-semibold text-slate-900">Części i akcesoria do samochodów i motocykli</span>
-            <span class="mt-1 flex flex-wrap gap-1.5"><span class="badge bg-red-100 text-red-800">Kasa od 1. zł</span><span class="badge bg-violet-100 text-violet-800">VAT od 1. zł</span></span>
+            <span class="mt-1 flex flex-wrap gap-1.5"><span class="badge bg-amber-100 text-amber-900">Kasa od 1. zł</span><span class="badge bg-slate-100 text-slate-800">VAT od 1. zł</span></span>
             <span class="mt-1 block text-sm text-slate-600">Sprzedaż internetowa i stacjonarna. Brak zwolnienia podmiotowego z VAT oraz obowiązek kasy przy sprzedaży osobom prywatnym.</span>
           </span>
         </label>
 
-        <label class="flex gap-3 rounded-xl border border-slate-200 p-4 hover:border-slate-300 has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50/60">
+        <label class="flex gap-3 rounded-xl border border-slate-200 p-4 hover:border-slate-300 has-[:checked]:border-teal-700 has-[:checked]:bg-teal-50">
           <input type="checkbox" class="mt-1 h-4 w-4 shrink-0 accent-teal-700" data-verify="cosmetics-online" data-kasa="Perfumy i wody toaletowe (niezależnie od kanału sprzedaży)" data-vat="Kosmetyki i preparaty toaletowe sprzedawane na odległość">
           <span>
             <span class="block font-semibold text-slate-900">Kosmetyki i perfumy sprzedawane przez internet</span>
-            <span class="mt-1 flex flex-wrap gap-1.5"><span class="badge bg-violet-100 text-violet-800">VAT od 1. zł</span><span class="badge bg-red-100 text-red-800">Kasa: perfumy</span></span>
+            <span class="mt-1 flex flex-wrap gap-1.5"><span class="badge bg-slate-100 text-slate-800">VAT od 1. zł</span><span class="badge bg-amber-100 text-amber-900">Kasa: perfumy</span></span>
             <span class="mt-1 block text-sm text-slate-600">Sprzedaż preparatów kosmetycznych i toaletowych na odległość (sklep internetowy, portal aukcyjny, media społecznościowe) wyłącza zwolnienie z VAT. Perfumy i wody toaletowe wymagają kasy od pierwszej sprzedaży osobie prywatnej, niezależnie od kanału sprzedaży.</span>
           </span>
         </label>
 
-        <label class="flex gap-3 rounded-xl border border-slate-200 p-4 hover:border-slate-300 has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50/60">
+        <label class="flex gap-3 rounded-xl border border-slate-200 p-4 hover:border-slate-300 has-[:checked]:border-teal-700 has-[:checked]:bg-teal-50">
           <input type="checkbox" class="mt-1 h-4 w-4 shrink-0 accent-teal-700" data-verify="electronics" data-kasa="Sprzęt radiowy, telewizyjny i telekomunikacyjny (m.in. telefony, smartwatche, monitory, nawigacje)" data-vat="Komputery i wyroby elektroniczne sprzedawane na odległość">
           <span>
             <span class="block font-semibold text-slate-900">Komputery, telefony, RTV i inna elektronika</span>
-            <span class="mt-1 flex flex-wrap gap-1.5"><span class="badge bg-violet-100 text-violet-800">VAT od 1. zł (na odległość)</span><span class="badge bg-red-100 text-red-800">Kasa: RTV i telekom.</span></span>
+            <span class="mt-1 flex flex-wrap gap-1.5"><span class="badge bg-slate-100 text-slate-800">VAT od 1. zł (na odległość)</span><span class="badge bg-amber-100 text-amber-900">Kasa: RTV i telekom.</span></span>
             <span class="mt-1 block text-sm text-slate-600">Przy sprzedaży na odległość komputerów i wyrobów elektronicznych zwolnienie z VAT nie przysługuje. Kasa od pierwszej sprzedaży B2C m.in. dla sprzętu radiowego, telewizyjnego i telekomunikacyjnego (telefony, smartwatche, monitory, nawigacje). Dla pozostałej elektroniki sprawdź § 4 rozporządzenia.</span>
           </span>
         </label>
 
-        <label class="flex gap-3 rounded-xl border border-slate-200 p-4 hover:border-slate-300 has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50/60">
+        <label class="flex gap-3 rounded-xl border border-slate-200 p-4 hover:border-slate-300 has-[:checked]:border-teal-700 has-[:checked]:bg-teal-50">
           <input type="checkbox" class="mt-1 h-4 w-4 shrink-0 accent-teal-700" data-verify="vehicle-repair" data-kasa="Naprawa pojazdów, wulkanizacja, wymiana opon i kół" data-vat="">
           <span>
             <span class="block font-semibold text-slate-900">Naprawa pojazdów i wulkanizacja (wymiana opon i kół)</span>
-            <span class="mt-1 flex flex-wrap gap-1.5"><span class="badge bg-red-100 text-red-800">Kasa od 1. zł</span></span>
+            <span class="mt-1 flex flex-wrap gap-1.5"><span class="badge bg-amber-100 text-amber-900">Kasa od 1. zł</span></span>
             <span class="mt-1 block text-sm text-slate-600">Usługi naprawy pojazdów silnikowych, w tym naprawa i wymiana opon, wymagają kasy przy sprzedaży osobom prywatnym. Zwolnienie z VAT – na zasadach ogólnych.</span>
           </span>
         </label>
 
-        <label class="flex gap-3 rounded-xl border border-slate-200 p-4 hover:border-slate-300 has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50/60">
+        <label class="flex gap-3 rounded-xl border border-slate-200 p-4 hover:border-slate-300 has-[:checked]:border-teal-700 has-[:checked]:bg-teal-50">
           <input type="checkbox" class="mt-1 h-4 w-4 shrink-0 accent-teal-700" data-verify="hair-beauty" data-kasa="Usługi fryzjerskie, kosmetyczne i kosmetologiczne" data-vat="">
           <span>
             <span class="block font-semibold text-slate-900">Usługi fryzjerskie, kosmetyczne i kosmetologiczne</span>
-            <span class="mt-1 flex flex-wrap gap-1.5"><span class="badge bg-red-100 text-red-800">Kasa od 1. zł</span></span>
+            <span class="mt-1 flex flex-wrap gap-1.5"><span class="badge bg-amber-100 text-amber-900">Kasa od 1. zł</span></span>
             <span class="mt-1 block text-sm text-slate-600">Kasa od pierwszej usługi dla osoby prywatnej, także gdy usługa jest wykonywana u klienta. Zwolnienie z VAT – na zasadach ogólnych.</span>
           </span>
         </label>
 
-        <label class="flex gap-3 rounded-xl border border-slate-200 p-4 hover:border-slate-300 has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50/60">
+        <label class="flex gap-3 rounded-xl border border-slate-200 p-4 hover:border-slate-300 has-[:checked]:border-teal-700 has-[:checked]:bg-teal-50">
           <input type="checkbox" class="mt-1 h-4 w-4 shrink-0 accent-teal-700" data-verify="consulting" data-kasa="" data-vat="Usługi doradcze (poza m.in. doradztwem rolniczym)">
           <span>
             <span class="block font-semibold text-slate-900">Usługi doradcze (np. biznesowe, marketingowe, IT)</span>
-            <span class="mt-1 flex flex-wrap gap-1.5"><span class="badge bg-violet-100 text-violet-800">VAT od 1. zł</span></span>
+            <span class="mt-1 flex flex-wrap gap-1.5"><span class="badge bg-slate-100 text-slate-800">VAT od 1. zł</span></span>
             <span class="mt-1 block text-sm text-slate-600">Doradztwo – z wyjątkiem m.in. doradztwa rolniczego – wyłącza zwolnienie podmiotowe z VAT. Kasa fiskalna na zasadach ogólnych (limit 20 000 zł).</span>
           </span>
         </label>
 
-        <label class="flex gap-3 rounded-xl border border-slate-200 p-4 hover:border-slate-300 has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50/60">
+        <label class="flex gap-3 rounded-xl border border-slate-200 p-4 hover:border-slate-300 has-[:checked]:border-teal-700 has-[:checked]:bg-teal-50">
           <input type="checkbox" class="mt-1 h-4 w-4 shrink-0 accent-teal-700" data-verify="legal-tax" data-kasa="Usługi prawnicze i doradztwo podatkowe" data-vat="Usługi prawnicze i doradztwo podatkowe">
           <span>
             <span class="block font-semibold text-slate-900">Usługi prawnicze i doradztwo podatkowe</span>
-            <span class="mt-1 flex flex-wrap gap-1.5"><span class="badge bg-red-100 text-red-800">Kasa od 1. zł</span><span class="badge bg-violet-100 text-violet-800">VAT od 1. zł</span></span>
+            <span class="mt-1 flex flex-wrap gap-1.5"><span class="badge bg-amber-100 text-amber-900">Kasa od 1. zł</span><span class="badge bg-slate-100 text-slate-800">VAT od 1. zł</span></span>
             <span class="mt-1 block text-sm text-slate-600">Brak zwolnienia z VAT oraz kasa od pierwszej usługi dla osoby prywatnej.</span>
           </span>
         </label>
 
-        <label class="flex gap-3 rounded-xl border border-slate-200 p-4 hover:border-slate-300 has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50/60">
+        <label class="flex gap-3 rounded-xl border border-slate-200 p-4 hover:border-slate-300 has-[:checked]:border-teal-700 has-[:checked]:bg-teal-50">
           <input type="checkbox" class="mt-1 h-4 w-4 shrink-0 accent-teal-700" data-verify="parking" data-kasa="Usługi parkingowe (od 1 kwietnia 2026 r.)" data-vat="">
           <span>
             <span class="block font-semibold text-slate-900">Usługi parkingowe (od 1 kwietnia 2026 r.)</span>
-            <span class="mt-1 flex flex-wrap gap-1.5"><span class="badge bg-red-100 text-red-800">Kasa od 1. zł</span></span>
+            <span class="mt-1 flex flex-wrap gap-1.5"><span class="badge bg-amber-100 text-amber-900">Kasa od 1. zł</span></span>
             <span class="mt-1 block text-sm text-slate-600">Od 1.04.2026 r. usługi parkingowe dla samochodów i innych pojazdów wymagają kasy od pierwszej sprzedaży osobie prywatnej. Ministerstwo Finansów wskazuje, że nie dotyczy to najmu nieruchomości; przy najmie garażu interpretacje są rozbieżne. Zwolnione są m.in. spółdzielnie i wspólnoty mieszkaniowe.</span>
           </span>
         </label>
 
-        <label class="flex gap-3 rounded-xl border border-slate-200 p-4 hover:border-slate-300 has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50/60">
+        <label class="flex gap-3 rounded-xl border border-slate-200 p-4 hover:border-slate-300 has-[:checked]:border-teal-700 has-[:checked]:bg-teal-50">
           <input type="checkbox" class="mt-1 h-4 w-4 shrink-0 accent-teal-700" data-verify="transport" data-kasa="Przewóz osób samochodem" data-vat="">
           <span>
             <span class="block font-semibold text-slate-900">Przewóz osób samochodem</span>
-            <span class="mt-1 flex flex-wrap gap-1.5"><span class="badge bg-red-100 text-red-800">Kasa od 1. zł</span></span>
+            <span class="mt-1 flex flex-wrap gap-1.5"><span class="badge bg-amber-100 text-amber-900">Kasa od 1. zł</span></span>
             <span class="mt-1 block text-sm text-slate-600">Samochodowe przewozy pasażerskie wymagają kasy od pierwszej sprzedaży osobie prywatnej.</span>
           </span>
         </label>
@@ -409,8 +412,8 @@
 </section>
 
 <!-- ============ GENERATOR PDF ============ -->
-<section id="dokumenty" class="scroll-mt-16">
-  <div class="mx-auto max-w-6xl px-4 py-10">
+<section id="dokumenty" class="scroll-mt-16 border-t border-slate-200">
+  <div class="mx-auto max-w-5xl px-4 py-10">
     <h2 class="h2">Generator Ewidencji Sprzedaży PDF oraz Rachunku (Faktury bez VAT)</h2>
     <p class="lead">Pobierz uproszczoną ewidencję sprzedaży za kwartał, miesiąc lub cały rok (z kwotą narastająco) oraz rachunek A4 z adnotacją o zwolnieniu z VAT.</p>
 
@@ -495,7 +498,7 @@
             </select>
           </div>
           <div class="flex items-end">
-            <label class="flex items-center gap-2 text-sm text-slate-700">
+            <label class="flex min-h-11 items-center gap-2 text-sm text-slate-800">
               <input type="checkbox" id="ledger-details" class="h-4 w-4 accent-teal-700" checked>
               Pokaż nabywcę i opis
             </label>
@@ -570,7 +573,7 @@
 
       <div class="mt-5">
         <p class="label">Pozycje</p>
-        <div class="-mx-4 overflow-x-auto sm:mx-0">
+        <div class="relative -mx-4 overflow-x-auto sm:mx-0">
           <table class="min-w-full text-sm">
             <thead>
               <tr class="text-left text-xs text-slate-500">
@@ -599,10 +602,10 @@
           <p id="inv-due" class="hint"></p>
         </div>
         <div class="flex items-end pb-2">
-          <label class="flex items-center gap-2 text-sm text-slate-700"><input type="checkbox" id="inv-paid" class="h-4 w-4 accent-teal-700"> Zapłacono w dniu wystawienia</label>
+          <label class="flex min-h-11 items-center gap-2 text-sm text-slate-800"><input type="checkbox" id="inv-paid" class="h-4 w-4 accent-teal-700"> Zapłacono w dniu wystawienia</label>
         </div>
         <div class="flex items-end pb-2 sm:col-span-2">
-          <label class="flex items-center gap-2 text-sm text-slate-700"><input type="checkbox" id="inv-add-ledger" class="h-4 w-4 accent-teal-700" checked> Dodaj / zaktualizuj w ewidencji sprzedaży</label>
+          <label class="flex min-h-11 items-center gap-2 text-sm text-slate-800"><input type="checkbox" id="inv-add-ledger" class="h-4 w-4 accent-teal-700" checked> Dodaj / zaktualizuj w ewidencji sprzedaży</label>
         </div>
         <div class="sm:col-span-2 lg:col-span-4">
           <label class="label" for="inv-notes">Uwagi (opcjonalnie)</label>
@@ -620,8 +623,8 @@
 </section>
 
 <!-- ============ PIT-36 ============ -->
-<section id="pit" class="scroll-mt-16 border-y border-slate-200 bg-white">
-  <div class="mx-auto max-w-6xl px-4 py-10">
+<section id="pit" class="scroll-mt-16 border-t border-slate-200">
+  <div class="mx-auto max-w-5xl px-4 py-10">
     <h2 class="h2">Symulacja podatku PIT-36 za 2026 r.</h2>
     <p class="lead">Do PIT liczy się przychód <strong>otrzymany</strong> w 2026 r. (data zapłaty), pomniejszony o udokumentowane koszty. Dochód sumuje się z dochodem z etatu i opodatkowuje skalą: 12% do 120 000 zł, 32% od nadwyżki, kwota wolna 30 000 zł. Brak zaliczek w ciągu roku – rozliczenie w PIT-36 do 30 kwietnia 2027 r.</p>
     <div class="mt-6 grid gap-6 lg:grid-cols-5">
@@ -651,8 +654,8 @@
 </section>
 
 <!-- ============ KASA I KSEF ============ -->
-<section id="kasa-ksef" class="scroll-mt-16">
-  <div class="mx-auto max-w-6xl px-4 py-10">
+<section id="kasa-ksef" class="scroll-mt-16 border-t border-slate-200">
+  <div class="mx-auto max-w-5xl px-4 py-10">
     <h2 class="h2">Limit kasy fiskalnej 2026 i KSeF (10 000 zł miesięcznie)</h2>
     <div class="mt-6 grid gap-6 lg:grid-cols-2">
       <div class="card">
@@ -660,9 +663,9 @@
         <p class="hint">Liczy się sprzedaż na rzecz osób prywatnych (oznaczona w ewidencji jako B2C). Gdy pierwsza taka sprzedaż przypada w trakcie roku: limit = 20 000 zł × liczba dni od pierwszej sprzedaży do końca roku / 365.</p>
         <fieldset class="mt-4 space-y-2 text-sm">
           <legend class="label">Sprzedaż osobom prywatnym w 2025 r.</legend>
-          <label class="flex items-start gap-2"><input type="radio" name="kasa-prev" value="new" class="mt-1 accent-teal-700"> Nie było jej – pierwsza sprzedaż B2C w 2026 r. (limit proporcjonalny)</label>
-          <label class="flex items-start gap-2"><input type="radio" name="kasa-prev" value="under" class="mt-1 accent-teal-700"> Była i nie przekroczyła 20 000 zł (pełny limit 20 000 zł)</label>
-          <label class="flex items-start gap-2"><input type="radio" name="kasa-prev" value="over" class="mt-1 accent-teal-700"> Przekroczyła 20 000 zł (kasa wymagana)</label>
+          <label class="flex min-h-11 items-start gap-2 py-2"><input type="radio" name="kasa-prev" value="new" class="mt-1 accent-teal-700"> Nie było jej – pierwsza sprzedaż B2C w 2026 r. (limit proporcjonalny)</label>
+          <label class="flex min-h-11 items-start gap-2 py-2"><input type="radio" name="kasa-prev" value="under" class="mt-1 accent-teal-700"> Była i nie przekroczyła 20 000 zł (pełny limit 20 000 zł)</label>
+          <label class="flex min-h-11 items-start gap-2 py-2"><input type="radio" name="kasa-prev" value="over" class="mt-1 accent-teal-700"> Przekroczyła 20 000 zł (kasa wymagana)</label>
         </fieldset>
         <div id="kasa-result" class="mt-4 text-sm" aria-live="polite"></div>
       </div>
@@ -677,8 +680,8 @@
 </section>
 
 <!-- ============ ZASADY ============ -->
-<section id="zasady" class="scroll-mt-16 border-y border-slate-200 bg-white">
-  <div class="mx-auto max-w-6xl px-4 py-10">
+<section id="zasady" class="scroll-mt-16 border-t border-slate-200">
+  <div class="mx-auto max-w-5xl px-4 py-10">
     <h2 class="h2">Działalność nierejestrowana 2026 – najważniejsze zasady</h2>
     <div class="mt-6 grid gap-6 md:grid-cols-2">
       <article>
@@ -719,61 +722,70 @@
 </section>
 
 <!-- ============ FAQ ============ -->
-<section id="faq" class="scroll-mt-16">
+<section id="faq" class="scroll-mt-16 border-t border-slate-200">
   <div class="mx-auto max-w-4xl px-4 py-10">
     <h2 class="h2">Najczęstsze pytania</h2>
     <div class="mt-6 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
-      <details class="group p-4"><summary class="flex items-center justify-between gap-3 font-semibold text-slate-900">Jaki jest limit działalności nierejestrowanej w 2026 roku?<span aria-hidden="true" class="inline-block text-lg leading-none text-slate-400 transition group-open:rotate-45">+</span></summary>
+      <details class="group p-4"><summary class="flex min-h-11 items-center justify-between gap-3 font-semibold text-slate-900">Jaki jest limit działalności nierejestrowanej w 2026 roku?<span aria-hidden="true" class="inline-block text-lg leading-none text-slate-500 transition group-open:rotate-45">+</span></summary>
         <p class="mt-2 text-slate-600">Od 1 stycznia 2026 r. limit wynosi 225% minimalnego wynagrodzenia w każdym kwartale kalendarzowym. Przy minimalnym wynagrodzeniu 4806 zł daje to 10 813,50 zł przychodu należnego na kwartał (I: styczeń–marzec, II: kwiecień–czerwiec, III: lipiec–wrzesień, IV: październik–grudzień). Wcześniej obowiązywał limit miesięczny równy 75% minimalnego wynagrodzenia.</p></details>
-      <details class="group p-4"><summary class="flex items-center justify-between gap-3 font-semibold text-slate-900">Czym różni się przychód należny od przychodu otrzymanego?<span aria-hidden="true" class="inline-block text-lg leading-none text-slate-400 transition group-open:rotate-45">+</span></summary>
+      <details class="group p-4"><summary class="flex min-h-11 items-center justify-between gap-3 font-semibold text-slate-900">Czym różni się przychód należny od przychodu otrzymanego?<span aria-hidden="true" class="inline-block text-lg leading-none text-slate-500 transition group-open:rotate-45">+</span></summary>
         <p class="mt-2 text-slate-600">Przychód należny to kwota należna za sprzedaż, nawet jeśli klient jeszcze nie zapłacił – to on decyduje o limicie kwartalnym. W zeznaniu PIT-36 wykazujesz natomiast przychód faktycznie otrzymany w danym roku. Koszty nie pomniejszają przychodu liczonego do limitu.</p></details>
-      <details class="group p-4"><summary class="flex items-center justify-between gap-3 font-semibold text-slate-900">Co zrobić po przekroczeniu limitu 10 813,50 zł w kwartale?<span aria-hidden="true" class="inline-block text-lg leading-none text-slate-400 transition group-open:rotate-45">+</span></summary>
+      <details class="group p-4"><summary class="flex min-h-11 items-center justify-between gap-3 font-semibold text-slate-900">Co zrobić po przekroczeniu limitu 10 813,50 zł w kwartale?<span aria-hidden="true" class="inline-block text-lg leading-none text-slate-500 transition group-open:rotate-45">+</span></summary>
         <p class="mt-2 text-slate-600">Z dniem przekroczenia limitu działalność staje się działalnością gospodarczą. W ciągu 7 dni od tego dnia trzeba złożyć wniosek o wpis do CEIDG. Kalkulator wskazuje dzień przekroczenia i ostatni dzień terminu.</p></details>
-      <details class="group p-4"><summary class="flex items-center justify-between gap-3 font-semibold text-slate-900">Jak prowadzić uproszczoną ewidencję sprzedaży?<span aria-hidden="true" class="inline-block text-lg leading-none text-slate-400 transition group-open:rotate-45">+</span></summary>
+      <details class="group p-4"><summary class="flex min-h-11 items-center justify-between gap-3 font-semibold text-slate-900">Jak prowadzić uproszczoną ewidencję sprzedaży?<span aria-hidden="true" class="inline-block text-lg leading-none text-slate-500 transition group-open:rotate-45">+</span></summary>
         <p class="mt-2 text-slate-600">Ewidencję prowadzi się za każdy dzień sprzedaży, a wpisu dokonuje się najpóźniej przed pierwszą sprzedażą w dniu następnym (art. 109 ust. 1 ustawy o VAT). Przepisy nie narzucają wzoru. W praktyce ewidencja zawiera liczbę porządkową, datę sprzedaży, kwotę i wartość narastającą.</p></details>
-      <details class="group p-4"><summary class="flex items-center justify-between gap-3 font-semibold text-slate-900">Czy w działalności nierejestrowanej trzeba mieć kasę fiskalną?<span aria-hidden="true" class="inline-block text-lg leading-none text-slate-400 transition group-open:rotate-45">+</span></summary>
+      <details class="group p-4"><summary class="flex min-h-11 items-center justify-between gap-3 font-semibold text-slate-900">Czy w działalności nierejestrowanej trzeba mieć kasę fiskalną?<span aria-hidden="true" class="inline-block text-lg leading-none text-slate-500 transition group-open:rotate-45">+</span></summary>
         <p class="mt-2 text-slate-600">Co do zasady nie, dopóki obrót ze sprzedaży na rzecz osób prywatnych i rolników ryczałtowych nie przekroczy 20 000 zł w roku (w pierwszym roku sprzedaży limit liczy się proporcjonalnie do liczby dni). Niektóre towary i usługi, m.in. części samochodowe, perfumy, naprawa pojazdów, usługi fryzjerskie i kosmetyczne oraz od 1 kwietnia 2026 r. usługi parkingowe, wymagają kasy od pierwszej sprzedaży osobie prywatnej.</p></details>
-      <details class="group p-4"><summary class="flex items-center justify-between gap-3 font-semibold text-slate-900">Czy działalność nierejestrowana płaci VAT?<span aria-hidden="true" class="inline-block text-lg leading-none text-slate-400 transition group-open:rotate-45">+</span></summary>
+      <details class="group p-4"><summary class="flex min-h-11 items-center justify-between gap-3 font-semibold text-slate-900">Czy działalność nierejestrowana płaci VAT?<span aria-hidden="true" class="inline-block text-lg leading-none text-slate-500 transition group-open:rotate-45">+</span></summary>
         <p class="mt-2 text-slate-600">Zwykle korzysta ze zwolnienia podmiotowego z VAT, którego limit w 2026 r. wynosi 240 000 zł. Zwolnienie nie przysługuje jednak m.in. przy sprzedaży części samochodowych, sprzedaży kosmetyków na odległość oraz przy usługach doradczych i prawniczych – wtedy trzeba zarejestrować się jako czynny podatnik VAT przed pierwszą sprzedażą.</p></details>
-      <details class="group p-4"><summary class="flex items-center justify-between gap-3 font-semibold text-slate-900">Czy działalność nierejestrowana musi korzystać z KSeF?<span aria-hidden="true" class="inline-block text-lg leading-none text-slate-400 transition group-open:rotate-45">+</span></summary>
+      <details class="group p-4"><summary class="flex min-h-11 items-center justify-between gap-3 font-semibold text-slate-900">Czy działalność nierejestrowana musi korzystać z KSeF?<span aria-hidden="true" class="inline-block text-lg leading-none text-slate-500 transition group-open:rotate-45">+</span></summary>
         <p class="mt-2 text-slate-600">Rachunki nie są fakturami i nie podlegają KSeF. Od 1 kwietnia do 31 grudnia 2026 r. faktury można wystawiać poza KSeF, jeśli wartość sprzedaży brutto dokumentowanej fakturami nie przekracza 10 000 zł w miesiącu; faktury dla konsumentów nie wliczają się do tego limitu. Po przekroczeniu limitu prawo to traci się na stałe. Stosowanie KSeF do działalności nierejestrowanej jest przedmiotem rozbieżnych interpretacji.</p></details>
-      <details class="group p-4"><summary class="flex items-center justify-between gap-3 font-semibold text-slate-900">Jak opodatkowany jest przychód z działalności nierejestrowanej?<span aria-hidden="true" class="inline-block text-lg leading-none text-slate-400 transition group-open:rotate-45">+</span></summary>
+      <details class="group p-4"><summary class="flex min-h-11 items-center justify-between gap-3 font-semibold text-slate-900">Jak opodatkowany jest przychód z działalności nierejestrowanej?<span aria-hidden="true" class="inline-block text-lg leading-none text-slate-500 transition group-open:rotate-45">+</span></summary>
         <p class="mt-2 text-slate-600">Przychód wykazujesz w zeznaniu PIT-36 jako przychód z innych źródeł. Od przychodu otrzymanego odejmujesz udokumentowane koszty, a dochód sumujesz z innymi dochodami, np. z etatu, i opodatkowujesz według skali: 12% do 120 000 zł i 32% od nadwyżki, z kwotą wolną 30 000 zł. W trakcie roku nie płacisz zaliczek.</p></details>
-      <details class="group p-4"><summary class="flex items-center justify-between gap-3 font-semibold text-slate-900">Czy w działalności nierejestrowanej płaci się ZUS?<span aria-hidden="true" class="inline-block text-lg leading-none text-slate-400 transition group-open:rotate-45">+</span></summary>
+      <details class="group p-4"><summary class="flex min-h-11 items-center justify-between gap-3 font-semibold text-slate-900">Czy w działalności nierejestrowanej płaci się ZUS?<span aria-hidden="true" class="inline-block text-lg leading-none text-slate-500 transition group-open:rotate-45">+</span></summary>
         <p class="mt-2 text-slate-600">Nie. Działalność nierejestrowana nie rodzi obowiązku opłacania składek na ubezpieczenia społeczne ani składki zdrowotnej.</p></details>
-      <details class="group p-4"><summary class="flex items-center justify-between gap-3 font-semibold text-slate-900">Kto może prowadzić działalność nierejestrowaną?<span aria-hidden="true" class="inline-block text-lg leading-none text-slate-400 transition group-open:rotate-45">+</span></summary>
+      <details class="group p-4"><summary class="flex min-h-11 items-center justify-between gap-3 font-semibold text-slate-900">Kto może prowadzić działalność nierejestrowaną?<span aria-hidden="true" class="inline-block text-lg leading-none text-slate-500 transition group-open:rotate-45">+</span></summary>
         <p class="mt-2 text-slate-600">Osoba fizyczna, która w okresie ostatnich 60 miesięcy nie wykonywała działalności gospodarczej i której przychód należny nie przekracza limitu w żadnym kwartale.</p></details>
-      <details class="group p-4"><summary class="flex items-center justify-between gap-3 font-semibold text-slate-900">Gdzie są przechowywane dane wpisane do kalkulatora?<span aria-hidden="true" class="inline-block text-lg leading-none text-slate-400 transition group-open:rotate-45">+</span></summary>
+      <details class="group p-4"><summary class="flex min-h-11 items-center justify-between gap-3 font-semibold text-slate-900">Gdzie są przechowywane dane wpisane do kalkulatora?<span aria-hidden="true" class="inline-block text-lg leading-none text-slate-500 transition group-open:rotate-45">+</span></summary>
         <p class="mt-2 text-slate-600">Wyłącznie w pamięci przeglądarki (localStorage) na Twoim urządzeniu. Nic nie jest wysyłane na serwer. Rób regularnie kopię zapasową JSON, bo wyczyszczenie danych przeglądarki usuwa ewidencję.</p></details>
     </div>
   </div>
 </section>
 </main>
 
-<footer class="border-t border-slate-200 bg-white">
-  <div class="mx-auto max-w-6xl px-4 py-8 text-sm text-slate-600">
+<footer class="border-t border-slate-200 bg-slate-50">
+  <div class="mx-auto max-w-5xl px-4 py-10 text-sm text-slate-700">
+    <aside aria-labelledby="ad-title" class="mb-8 flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <p id="ad-title" class="text-base font-semibold text-slate-900">Twoja reklama tutaj</p>
+        <p class="mt-1 text-slate-700">Biuro rachunkowe lub program do faktur? Dotrzyj do osób, które zaczynają sprzedawać.</p>
+      </div>
+      <a href="/kontakt.html" class="btn-secondary shrink-0">Napisz do nas</a>
+    </aside>
     <div id="support-footer" hidden class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4">
       <p class="text-amber-900">Narzędzie jest bezpłatne i bez reklam w dokumentach. Jeśli Ci pomogło, możesz wesprzeć jego rozwój.</p>
       <a class="btn bg-amber-400 text-amber-950 hover:bg-amber-300 focus-visible:ring-amber-500" data-buycoffee target="_blank" rel="noopener">Postaw kawę – BuyCoffee (BLIK)</a>
     </div>
-    <div class="grid gap-6 md:grid-cols-2">
+    <div class="grid gap-8 md:grid-cols-2">
       <div>
         <p class="font-semibold text-slate-800">Źródła i podstawy prawne</p>
         <ul class="mt-2 space-y-1">
-          <li><a class="text-teal-700 underline hover:text-teal-900" href="https://www.biznes.gov.pl/pl/portal/00115" target="_blank" rel="noopener noreferrer">biznes.gov.pl – działalność nierejestrowana</a></li>
-          <li><a class="text-teal-700 underline hover:text-teal-900" href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20180000646" target="_blank" rel="noopener noreferrer">Ustawa z 6 marca 2018 r. – Prawo przedsiębiorców (art. 5)</a></li>
-          <li><a class="text-teal-700 underline hover:text-teal-900" href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20040540535" target="_blank" rel="noopener noreferrer">Ustawa z 11 marca 2004 r. o podatku od towarów i usług (art. 109, 113)</a></li>
-          <li><a class="text-teal-700 underline hover:text-teal-900" href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20240001902" target="_blank" rel="noopener noreferrer">Rozporządzenie MF z 17 grudnia 2024 r. w sprawie zwolnień z kas rejestrujących</a></li>
-          <li><a class="text-teal-700 underline hover:text-teal-900" href="https://ksef.podatki.gov.pl/" target="_blank" rel="noopener noreferrer">KSeF – Ministerstwo Finansów</a></li>
-          <li><a class="text-teal-700 underline hover:text-teal-900" href="https://www.zus.pl/" target="_blank" rel="noopener noreferrer">ZUS – ulga na start, preferencyjne składki, Mały ZUS Plus</a></li>
+          <li><a class="footer-link" href="https://www.biznes.gov.pl/pl/portal/00115" target="_blank" rel="noopener noreferrer">biznes.gov.pl – działalność nierejestrowana</a></li>
+          <li><a class="footer-link" href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20180000646" target="_blank" rel="noopener noreferrer">Ustawa z 6 marca 2018 r. – Prawo przedsiębiorców (art. 5)</a></li>
+          <li><a class="footer-link" href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20040540535" target="_blank" rel="noopener noreferrer">Ustawa z 11 marca 2004 r. o podatku od towarów i usług (art. 109, 113)</a></li>
+          <li><a class="footer-link" href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20240001902" target="_blank" rel="noopener noreferrer">Rozporządzenie MF z 17 grudnia 2024 r. w sprawie zwolnień z kas rejestrujących</a></li>
+          <li><a class="footer-link" href="https://ksef.podatki.gov.pl/" target="_blank" rel="noopener noreferrer">KSeF – Ministerstwo Finansów</a></li>
+          <li><a class="footer-link" href="https://www.zus.pl/" target="_blank" rel="noopener noreferrer">ZUS – ulga na start, preferencyjne składki, Mały ZUS Plus</a></li>
         </ul>
       </div>
-      <div class="space-y-2">
-        <p><strong class="text-slate-800">Zastrzeżenie:</strong> kalkulator ma charakter informacyjny i nie stanowi porady prawnej ani podatkowej. Przepisy sprawdzono w październiku 2026 r. Przed decyzją potwierdź swoją sytuację w urzędzie skarbowym, Krajowej Informacji Skarbowej lub u doradcy podatkowego.</p>
-        <p id="affiliate-disclosure" hidden>Niektóre linki do serwisów księgowych są linkami partnerskimi – autor może otrzymać prowizję, gdy skorzystasz z oferty.</p>
+      <div class="space-y-3">
+        <p><strong class="text-slate-900">Zastrzeżenie:</strong> kalkulator ma charakter informacyjny i nie stanowi porady prawnej ani podatkowej. Przepisy sprawdzono w październiku 2026 r. Przed decyzją potwierdź swoją sytuację w urzędzie skarbowym, Krajowej Informacji Skarbowej lub u doradcy podatkowego.</p>
+        <p>Strona może zawierać linki partnerskie. Jeśli coś kupisz przez taki link, możemy otrzymać prowizję – bez dodatkowych kosztów dla Ciebie.</p>
         <p>Prywatność i bezpieczeństwo: strona nie używa plików cookie, analityki ani skryptów z innych domen. Dane ewidencji są zapisywane tylko w Twojej przeglądarce. Ta strona nigdy nie prosi o hasła, kody BLIK ani dane logowania do banku.</p>
+        <p><a class="footer-link" href="/kontakt.html">Kontakt / Reklama</a></p>
       </div>
     </div>
+    <p class="mt-8 text-slate-600">© 2026 ewidencjasprzedazy.pl · Stan prawny: 2026 r.</p>
   </div>
 </footer>
 

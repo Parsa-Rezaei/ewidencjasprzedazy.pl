@@ -40,10 +40,10 @@ function buildCss() {
   }
 }
 
-function checkHtml() {
-  const html = readFileSync(join(root, 'index.html'), 'utf8');
+function checkHtml(file) {
+  const html = readFileSync(join(root, file), 'utf8');
   const csp = /<meta http-equiv="Content-Security-Policy" content="([^"]+)">/.exec(html);
-  if (!csp) problems.push('index.html: brak nagłówka Content-Security-Policy');
+  if (!csp) problems.push(`${file}: brak nagłówka Content-Security-Policy`);
   else {
     for (const bad of ["'unsafe-inline'", "'unsafe-eval'", 'http:', 'https:', '*']) {
       if (csp[1].split(/[\s;]+/).includes(bad)) problems.push(`CSP zawiera niebezpieczny wpis ${bad}`);
@@ -53,14 +53,14 @@ function checkHtml() {
     const attrs = m[1];
     if (/type="application\/ld\+json"/.test(attrs)) continue;
     const src = /src="([^"]+)"/.exec(attrs);
-    if (!src) problems.push('index.html: skrypt inline (zablokowany przez CSP) – przenieś kod do assets/app.js');
-    else if (/^(https?:)?\/\//.test(src[1])) problems.push(`index.html: skrypt z zewnętrznej domeny ${src[1]}`);
+    if (!src) problems.push(`${file}: skrypt inline (zablokowany przez CSP) – przenieś kod do assets/app.js`);
+    else if (/^(https?:)?\/\//.test(src[1])) problems.push(`${file}: skrypt z zewnętrznej domeny ${src[1]}`);
   }
-  if (/<style\b/.test(html)) problems.push('index.html: blok <style> (zablokowany przez CSP) – użyj assets/app.css');
+  if (/<style\b/.test(html)) problems.push(`${file}: blok <style> (zablokowany przez CSP) – użyj assets/app.css`);
   const markup = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
-  if (/<[^>]*\son[a-z]+\s*=/i.test(markup)) problems.push('index.html: atrybut on*= (zablokowany przez CSP)');
-  if (/<[^>]*\sstyle\s*=/i.test(markup)) problems.push('index.html: atrybut style= (zablokowany przez CSP)');
-  if (/href="javascript:/i.test(markup)) problems.push('index.html: link javascript:');
+  if (/<[^>]*\son[a-z]+\s*=/i.test(markup)) problems.push(`${file}: atrybut on*= (zablokowany przez CSP)`);
+  if (/<[^>]*\sstyle\s*=/i.test(markup)) problems.push(`${file}: atrybut style= (zablokowany przez CSP)`);
+  if (/href="javascript:/i.test(markup)) problems.push(`${file}: link javascript:`);
   for (const m of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) {
     if (!/rel="[^"]*noopener/.test(m[0])) problems.push(`link target="_blank" bez rel="noopener": ${m[0].slice(0, 80)}`);
   }
@@ -94,7 +94,9 @@ if (CHECK) {
   writeFileSync(sumsPath, sumsText);
 }
 
-checkHtml();
+for (const f of ['index.html', 'kontakt.html', '404.html']) checkHtml(f);
+if (!/^<\?xml/.test(readFileSync(join(root, 'sitemap.xml'), 'utf8'))) problems.push('sitemap.xml nie jest plikiem XML');
+if (!/^Sitemap: https:\/\/ewidencjasprzedazy\.pl\/sitemap\.xml$/m.test(readFileSync(join(root, 'robots.txt'), 'utf8'))) problems.push('robots.txt: brak linii Sitemap');
 
 if (problems.length) {
   console.error('BŁĘDY:\n- ' + problems.join('\n- '));

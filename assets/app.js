@@ -31,6 +31,8 @@
   };
   // Jedyne skrypty, które aplikacja może doładować (ta sama domena).
   const PDF_SCRIPTS = ['vendor/pdfmake.min.js', 'vendor/vfs_fonts.js'];
+  const CHART_SCRIPT = 'vendor/chart.umd.min.js';
+  const ALLOWED_SCRIPTS = PDF_SCRIPTS.concat(CHART_SCRIPT);
   /* ===================================================================== */
 
   const YEAR = CONFIG.YEAR;
@@ -167,9 +169,11 @@
   /* ---------- Ustawienia zarobkowe z assets/config.js (walidowane) ---------- */
   const USER = (function readUserConfig() {
     const raw = window.DN_CONFIG && typeof window.DN_CONFIG === 'object' ? window.DN_CONFIG : {};
-    const affiliates = (Array.isArray(raw.AFFILIATES) ? raw.AFFILIATES : []).slice(0, 6)
-      .map(a => (a && typeof a === 'object' ? { name: str(a.name, 40), url: safeHttpsUrl(a.url), text: str(a.text, 80) } : null))
-      .filter(a => a && a.name && a.url);
+    // Wpis bez adresu (url: "") nie jest pokazywany. Maksymalnie 2 pozycje.
+    const affiliates = (Array.isArray(raw.AFFILIATES) ? raw.AFFILIATES : [])
+      .map(a => (a && typeof a === 'object' ? { id: str(a.id, 40), url: safeHttpsUrl(a.url), text: str(a.text, 120) } : null))
+      .filter(a => a && a.text && a.url)
+      .slice(0, 2);
     const bc = safeHttpsUrl(raw.BUYCOFFEE_URL);
     const buycoffee = /^https:\/\/(www\.)?buycoffee\.to\/[A-Za-z0-9._-]+\/?$/.test(bc) ? bc : '';
     return Object.freeze({ affiliates: Object.freeze(affiliates.map(Object.freeze)), buycoffee });
@@ -407,13 +411,13 @@
       red: 'border-red-300 bg-red-50 text-red-900',
       amber: 'border-amber-300 bg-amber-50 text-amber-900',
       teal: 'border-teal-200 bg-teal-50 text-teal-900',
-      violet: 'border-violet-200 bg-violet-50 text-violet-900',
+      violet: 'border-slate-300 bg-slate-50 text-slate-900',
       slate: 'border-slate-200 bg-slate-50 text-slate-700'
     };
     return el('div', { class: `rounded-xl border p-4 ${styles[tone]}`, role: tone === 'red' ? 'alert' : null },
       el('p', { class: 'font-semibold', text: title }),
       lines.map(l => el('p', { class: 'mt-1 text-sm', text: l })),
-      link ? el('a', { class: 'mt-2 inline-block text-sm font-semibold underline', href: link.href, target: '_blank', rel: 'noopener noreferrer', text: link.label }) : null);
+      link ? el('a', { class: 'mt-2 inline-flex min-h-11 items-center text-sm font-semibold underline', href: link.href, target: '_blank', rel: 'noopener noreferrer', text: link.label }) : null);
   }
   function dlRow(label, value, valueClass) {
     return el('div', { class: 'flex items-baseline justify-between gap-3 py-2' },
@@ -499,22 +503,21 @@
       ['2. Preferencyjny ZUS', `${fmtDate(z.prefStart)} – ${fmtDate(z.prefEnd)}`, `24 miesiące składek od podstawy 30% minimalnego wynagrodzenia (w 2026 r. ${fmt(prefBase)}).`],
       ['3. Mały ZUS Plus', `od ${fmtDate(z.mzpStart)}`, 'Do 36 miesięcy w ciągu 60 miesięcy – składki zależne od dochodu, po spełnieniu warunków.']
     ];
-    $('#jdg-timeline').replaceChildren(...steps.map(s => el('li', { class: 'rounded-lg border border-indigo-200 bg-white p-3' },
-      el('p', { class: 'text-sm font-semibold text-indigo-950', text: s[0] }),
-      el('p', { class: 'text-sm font-semibold tabular-nums text-indigo-700', text: s[1] }),
+    $('#jdg-timeline').replaceChildren(...steps.map(s => el('li', { class: 'rounded-lg border border-slate-200 bg-white p-3' },
+      el('p', { class: 'text-sm font-semibold text-slate-900', text: s[0] }),
+      el('p', { class: 'text-sm font-semibold tabular-nums text-teal-800', text: s[1] }),
       el('p', { class: 'mt-1 text-xs text-slate-600', text: s[2] }))));
-    renderAffiliates();
   }
 
   function renderAffiliates() {
-    const box = $('#affiliate-box');
+    // Pokazywane tylko pod wynikiem limitu, gdy w assets/config.js jest co najmniej jeden adres.
+    const section = $('#partner-box');
     const list = USER.affiliates;
-    $('#affiliate-disclosure').hidden = !list.length;
-    if (!list.length) { box.replaceChildren(); return; }
-    box.replaceChildren(el('div', { class: 'rounded-lg border border-indigo-200 bg-white p-4' },
-      el('p', { class: 'font-semibold text-slate-900', text: `Przekraczasz ${fmt(CAP)}? Załóż JDG i przejdź na księgowość online` }),
-      el('div', { class: 'mt-3 flex flex-wrap gap-2' }, list.map(a => el('a', { class: 'btn-primary', href: a.url, target: '_blank', rel: 'sponsored noopener' }, a.text ? `${a.name} – ${a.text}` : a.name))),
-      el('p', { class: 'mt-2 text-xs text-slate-500', text: 'Link partnerski. Warunki i ceny sprawdź u dostawcy.' })));
+    section.hidden = !list.length;
+    $('#partner-list').replaceChildren(...list.map(a => el('li', null,
+      el('a', { class: 'partner-link', href: a.url, target: '_blank', rel: 'sponsored noopener', 'data-partner': a.id },
+        el('span', { class: 'block font-medium text-slate-900', text: a.text }),
+        el('span', { class: 'mt-0.5 block text-xs text-slate-600', text: 'link partnerski / reklama' })))));
   }
 
   function renderYearTotals() {
@@ -530,8 +533,21 @@
   }
 
   let chart = null;
+  // Chart.js jest doładowywany dopiero, gdy wykres zbliża się do ekranu (szybsze pierwsze wczytanie).
+  let chartQ = null, chartLoading = false;
+  function ensureChart() {
+    if (chartLoading) return;
+    chartLoading = true;
+    const start = () => loadScript(CHART_SCRIPT).then(() => renderChart(chartQ)).catch(() => { $('#chart-fallback').hidden = false; });
+    if (!('IntersectionObserver' in window)) { start(); return; }
+    const io = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) { io.disconnect(); start(); }
+    }, { rootMargin: '600px 0px' });
+    io.observe($('#q-chart'));
+  }
   function renderChart(Q) {
-    if (typeof window.Chart === 'undefined') { $('#chart-fallback').hidden = false; return; }
+    chartQ = Q;
+    if (typeof window.Chart === 'undefined') { ensureChart(); return; }
     const data = {
       labels: Q_NAMES.map(n => `${n} kw.`),
       datasets: [
@@ -737,6 +753,7 @@
     renderQuarters(Q);
     renderAlerts(Q);
     renderJdg(Q);
+    renderAffiliates();
     renderYearTotals();
     renderChart(Q);
     renderTable();
@@ -1142,18 +1159,18 @@
   }
 
   /* ---------- PDF (pdfmake z tej samej domeny, ładowany na żądanie) ---------- */
-  // Trusted Types: przeglądarka przyjmie adres skryptu tylko z listy PDF_SCRIPTS.
+  // Trusted Types: przeglądarka przyjmie adres skryptu tylko z listy ALLOWED_SCRIPTS.
   const scriptPolicy = window.trustedTypes && typeof window.trustedTypes.createPolicy === 'function'
     ? window.trustedTypes.createPolicy('dn-loader', {
       createScriptURL: url => {
-        if (!PDF_SCRIPTS.includes(url)) throw new TypeError('Niedozwolony skrypt: ' + url);
+        if (!ALLOWED_SCRIPTS.includes(url)) throw new TypeError('Niedozwolony skrypt: ' + url);
         return url;
       }
     })
     : null;
   let pdfLoading = null;
   function loadScript(src) {
-    if (!PDF_SCRIPTS.includes(src)) return Promise.reject(new Error('Niedozwolony skrypt'));
+    if (!ALLOWED_SCRIPTS.includes(src)) return Promise.reject(new Error('Niedozwolony skrypt'));
     return new Promise((resolve, reject) => {
       const s = document.createElement('script');
       s.src = scriptPolicy ? scriptPolicy.createScriptURL(src) : src;
@@ -1379,7 +1396,7 @@
   function setupSupport() {
     const ok = !!USER.buycoffee;
     $('#support-footer').hidden = !ok;
-    $$('[data-buycoffee]').forEach(a => { if (ok) a.href = USER.buycoffee; else a.removeAttribute('href'); });
+    $$('[data-buycoffee]').forEach(a => { if (ok) a.href = USER.buycoffee; else a.parentNode.removeChild(a); });
     return ok;
   }
   function showSupport() {

@@ -1,0 +1,20 @@
+# ewidencjasprzedazy.pl
+
+> Bezpłatny kalkulator i ewidencja sprzedaży dla działalności nierejestrowanej w Polsce (stan prawny: 2026 r.). Działa w przeglądarce, dane zostają na urządzeniu użytkownika.
+
+Najważniejsze zasady 2026 r. wykorzystane w kalkulatorze:
+
+- Limit przychodu należnego: 225% minimalnego wynagrodzenia na kwartał, czyli 10 813,50 zł (minimalne wynagrodzenie 4806 zł).
+- Po przekroczeniu limitu działalność staje się działalnością gospodarczą z dniem przekroczenia; wniosek do CEIDG w ciągu 7 dni.
+- Uproszczona ewidencja sprzedaży: wpis za każdy dzień, najpóźniej przed pierwszą sprzedażą następnego dnia (art. 109 ust. 1 ustawy o VAT).
+- Kasa fiskalna: limit 20 000 zł rocznie dla sprzedaży osobom prywatnym (proporcjonalnie w pierwszym roku); część towarów i usług wymaga kasy od pierwszej sprzedaży.
+- Zwolnienie podmiotowe z VAT: 240 000 zł w 2026 r., z wyłączeniami z art. 113 ust. 13 ustawy o VAT.
+- KSeF: do 31.12.2026 r. faktury poza KSeF przy sprzedaży dokumentowanej fakturami do 10 000 zł brutto miesięcznie.
+- PIT-36: przychód z innych źródeł, skala 12% / 32%, kwota wolna 30 000 zł; brak składek ZUS z działalności nierejestrowanej.
+
+## Strony
+
+- [Kalkulator limitu, ewidencja sprzedaży i rachunek PDF](https://ewidencjasprzedazy.pl/): limit kwartalny, ewidencja, rachunek, weryfikator kasy i VAT, PIT-36, KSeF, FAQ.
+- [Kontakt i reklama](https://ewidencjasprzedazy.pl/kontakt.html)
+
+Serwis ma charakter informacyjny i nie stanowi porady prawnej ani podatkowej.
