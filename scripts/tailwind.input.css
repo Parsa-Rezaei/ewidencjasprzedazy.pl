@@ -36,4 +36,26 @@
   .td { @apply whitespace-nowrap px-2.5 py-2 align-top; }
   .hint { @apply mt-1.5 text-sm text-slate-600; }
   .error { @apply mt-1 text-sm font-medium text-red-800; }
+  .guide-link { @apply block min-h-11 rounded-xl border border-slate-200 p-4 hover:border-teal-700; }
+  .link-crumb { @apply inline-flex min-h-11 items-center underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700; }
+  .answer-box { @apply rounded-xl border-l-4 border-teal-700 bg-teal-50/60 px-4 py-3; }
+  .source { @apply mt-2 text-sm text-slate-600; }
+  .source a, .lead a { @apply underline decoration-slate-300 underline-offset-2 hover:decoration-teal-700; }
+  .calc { @apply mt-3 rounded-lg bg-slate-50 px-4 py-3 font-medium tabular-nums text-slate-900; }
+  .prose-page { @apply text-base leading-relaxed text-slate-700; }
+  .prose-page h2 { @apply mt-10 text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl; }
+  .prose-page p { @apply mt-4; }
+  .prose-page ul, .prose-page ol { @apply mt-4 space-y-2 pl-6; }
+  .prose-page ul { @apply list-disc; }
+  .prose-page ol { @apply list-decimal; }
+  .prose-page a:not(.btn-primary):not(.btn-secondary) { @apply text-slate-900 underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700; }
+  .prose-page .answer { @apply rounded-xl border-l-4 border-teal-700 bg-teal-50/60 px-4 py-3 text-slate-800; }
+  .prose-page .cta { @apply mt-8; }
+  .prose-page .sources { @apply text-sm; }
+  .prose-page .sources a, .prose-page ul a { @apply inline-block py-2.5; }
+  .table-wrap { @apply relative mt-4 overflow-x-auto rounded-xl border border-slate-200; }
+  .table-wrap table { @apply min-w-full text-sm; }
+  .table-wrap th { @apply bg-slate-50 px-3 py-2 text-left font-semibold text-slate-900; }
+  .table-wrap tbody th { @apply border-t border-slate-200 bg-white align-top; }
+  .table-wrap td { @apply border-t border-slate-200 px-3 py-2 align-top tabular-nums; }
 }

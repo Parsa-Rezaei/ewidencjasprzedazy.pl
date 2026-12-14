@@ -15,3 +15,17 @@
 
 /.well-known/security.txt
   Content-Type: text/plain; charset=utf-8
+/manifest.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
+
+/src/*
+  X-Robots-Tag: noindex, nofollow
+
+/tests/*
+  X-Robots-Tag: noindex, nofollow
+
+/scripts/*
+  X-Robots-Tag: noindex, nofollow
+
+/vendor/*
+  X-Robots-Tag: noindex

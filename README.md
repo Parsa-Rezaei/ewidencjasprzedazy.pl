@@ -69,6 +69,13 @@ window.DN_CONFIG = {
 - Błąd składni w tym pliku nie psuje strony – znikają tylko linki partnerskie i przycisk BuyCoffee.
 - Przycisk BuyCoffee (BLIK) pojawia się w stopce i w oknie po pobraniu PDF (raz na sesję). Pusty adres ukrywa przyciski.
 
+### Podstrony, sitemap i testy
+
+- Poradniki i podstrony piszesz w `src/pages/*.html` (pierwsza linia: metadane JSON – tytuł 50–60 znaków, opis 140–160 znaków, `dateModified`). `npm run build` generuje z nich pliki `.html` w katalogu głównym, wspólną stopkę i JSON-LD strony głównej (FAQPage z widocznego FAQ) oraz `sitemap.xml` z datami `dateModified`.
+- Datę aktualizacji strony głównej i „Stan prawny na” zmieniasz w `SITE` w `scripts/pages.mjs`.
+- `npm run images` generuje `og-image.png` (1200×630) i ikony PNG (wymaga Playwright).
+- `npm test` uruchamia testy w przeglądarce: obliczenia z ręcznie policzonymi wynikami (`tests/calc.cjs`), narzędzia na telefonie i komputerze (`tests/e2e.cjs`) oraz SEO, linki i JSON-LD wszystkich stron (`tests/seo.cjs`).
+
 ### Budowanie i kontrola bezpieczeństwa
 
 ```bash

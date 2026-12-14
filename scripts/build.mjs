@@ -8,6 +8,7 @@ import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { buildPages, readPages } from './pages.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');
@@ -66,6 +67,10 @@ function checkHtml(file) {
   }
 }
 
+// Podstrony, wspólna stopka i sitemap.xml – przed CSS, bo Tailwind skanuje wygenerowany HTML.
+const pagesResult = buildPages({ check: CHECK });
+problems.push(...pagesResult.problems);
+
 const css = buildCss();
 const cssPath = join(root, 'assets', 'app.css');
 if (CHECK) {
@@ -94,7 +99,12 @@ if (CHECK) {
   writeFileSync(sumsPath, sumsText);
 }
 
-for (const f of ['index.html', 'kontakt.html', '404.html']) checkHtml(f);
+for (const f of ['index.html', ...readPages().map(p => p.file)]) checkHtml(f);
+for (const p of readPages()) {
+  const m = p.meta;
+  if (!m.noindex && (m.title.length < 50 || m.title.length > 60)) problems.push(`${p.file}: tytuł ma ${m.title.length} znaków (wymagane 50–60)`);
+  if (!m.noindex && (m.description.length < 140 || m.description.length > 160)) problems.push(`${p.file}: opis ma ${m.description.length} znaków (wymagane 140–160)`);
+}
 if (!/^<\?xml/.test(readFileSync(join(root, 'sitemap.xml'), 'utf8'))) problems.push('sitemap.xml nie jest plikiem XML');
 if (!/^Sitemap: https:\/\/ewidencjasprzedazy\.pl\/sitemap\.xml$/m.test(readFileSync(join(root, 'robots.txt'), 'utf8'))) problems.push('robots.txt: brak linii Sitemap');
 
