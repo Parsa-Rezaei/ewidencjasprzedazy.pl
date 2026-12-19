@@ -1150,7 +1150,7 @@
         desc: doc.items.map(it => it.name).join('; ').slice(0, 200),
         paid: doc.paid, paidDate: doc.paid ? (linked && linked.paid ? linked.paidDate : issue) : ''
       }, linked ? linked.id : null);
-      toast(linked ? 'Dokument pobrany, pozycja ewidencji zaktualizowana.' : 'Dokument pobrany i dodany do ewidencji.');
+      toast(linked ? 'Dokument PDF wygenerowany (sprawdź pobrane pliki), pozycja ewidencji zaktualizowana.' : 'Dokument PDF wygenerowany (sprawdź pobrane pliki) i dodany do ewidencji.');
     } else {
       save();
     }
