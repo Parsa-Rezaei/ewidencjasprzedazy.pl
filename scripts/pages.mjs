@@ -48,7 +48,7 @@ export function headCommon() {
 
 // Lista poradników (do linków wewnętrznych i stopki).
 export function guides() {
-  return readPages().filter(p => p.meta.type === 'Article').map(p => ({ href: '/' + p.file, label: p.meta.navLabel || p.meta.h1, lead: p.meta.lead || '' }));
+  return readPages().filter(p => p.meta.type === 'Article').map(p => ({ href: '/' + p.file.replace(/\.html$/, ''), label: p.meta.navLabel || p.meta.h1, lead: p.meta.lead || '' }));
 }
 
 export function footerHtml(withSupport = false) {
@@ -60,7 +60,7 @@ export function footerHtml(withSupport = false) {
         <p id="ad-title" class="text-base font-semibold text-slate-900">Twoja reklama tutaj</p>
         <p class="mt-1 text-slate-700">Biuro rachunkowe lub program do faktur? Dotrzyj do osób, które zaczynają sprzedawać.</p>
       </div>
-      <a href="/kontakt.html" class="btn-secondary shrink-0">Napisz do nas</a>
+      <a href="/kontakt" class="btn-secondary shrink-0">Napisz do nas</a>
     </aside>
     ${withSupport ? `<div id="support-footer" hidden class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4">
       <p class="text-amber-900">Narzędzie jest bezpłatne i bez reklam w dokumentach. Jeśli Ci pomogło, możesz wesprzeć jego rozwój.</p>
@@ -90,8 +90,8 @@ export function footerHtml(withSupport = false) {
         <p><strong class="text-slate-900">To nie jest porada prawna ani podatkowa.</strong> Serwis ma charakter informacyjny. Stan prawny na: ${SITE.legalState} r. W razie wątpliwości zapytaj Krajową Informację Skarbową lub doradcę podatkowego.</p>
         <p>Strona może zawierać linki partnerskie. Jeśli coś kupisz przez taki link, możemy otrzymać prowizję – bez dodatkowych kosztów dla Ciebie.</p>
         <ul>
-          <li><a class="footer-link" href="/kontakt.html">O serwisie / Kontakt / Reklama</a></li>
-          <li><a class="footer-link" href="/polityka-prywatnosci.html">Polityka prywatności i cookies</a></li>
+          <li><a class="footer-link" href="/kontakt">O serwisie / Kontakt / Reklama</a></li>
+          <li><a class="footer-link" href="/polityka-prywatnosci">Polityka prywatności i cookies</a></li>
           <li><a class="footer-link" href="${SITE.sister.url}" target="_blank" rel="noopener">${esc(SITE.sister.label)}</a></li>
         </ul>
       </div>
@@ -119,7 +119,7 @@ function headerHtml() {
 }
 
 function jsonLd(p) {
-  const url = p.file === 'index.html' ? SITE.url + '/' : `${SITE.url}/${p.file}`;
+  const url = p.file === 'index.html' ? SITE.url + '/' : `${SITE.url}/${p.file.replace(/\.html$/, '')}`;
   const crumbs = [{ name: 'Strona główna', item: SITE.url + '/' }];
   if (p.meta.type === 'Article') crumbs.push({ name: 'Poradniki', item: SITE.url + '/#poradniki' });
   crumbs.push({ name: p.meta.h1, item: url });
@@ -145,7 +145,7 @@ function jsonLd(p) {
 }
 
 function render(p) {
-  const url = `${SITE.url}/${p.file}`;
+  const url = `${SITE.url}/${p.file.replace(/\.html$/, '')}`;
   const m = p.meta;
   const noindex = m.noindex === true;
   const updated = m.dateModified ? `<p class="mt-3 text-sm text-slate-600">Ostatnia aktualizacja: <time datetime="${m.dateModified}">${fmtPl(m.dateModified)}</time>${m.legalState ? ` · Stan prawny na: ${m.legalState}` : ''}</p>` : '';
@@ -155,7 +155,7 @@ function render(p) {
     <h2 id="related-title" class="text-lg font-semibold text-slate-900">Sprawdź też</h2>
     <ul class="mt-2">
       <li><a class="footer-link" href="/#tx-form">Kalkulator limitu 10 813,50 zł i ewidencja sprzedaży</a></li>
-      ${guides().filter(g => g.href !== '/' + p.file).map(g => `<li><a class="footer-link" href="${g.href}">${esc(g.label)}</a></li>`).join('\n      ')}
+      ${guides().filter(g => g.href !== '/' + p.file.replace(/\.html$/, '')).map(g => `<li><a class="footer-link" href="${g.href}">${esc(g.label)}</a></li>`).join('\n      ')}
       <li><a class="footer-link" href="/#faq">Najczęstsze pytania (FAQ)</a></li>
     </ul>
   </aside>` : '';
@@ -266,7 +266,7 @@ export function buildPages({ check = false } = {}) {
 
   // sitemap.xml – wszystkie indeksowalne strony z rzeczywistą datą ostatniej zmiany treści.
   const urls = [{ loc: SITE.url + '/', lastmod: SITE.updated }]
-    .concat(pages.filter(p => !p.meta.noindex).map(p => ({ loc: `${SITE.url}/${p.file}`, lastmod: p.meta.dateModified })));
+    .concat(pages.filter(p => !p.meta.noindex).map(p => ({ loc: `${SITE.url}/${p.file.replace(/\.html$/, '')}`, lastmod: p.meta.dateModified })));
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`).join('\n')}

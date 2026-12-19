@@ -94,7 +94,7 @@ assets/app.js              logika aplikacji
 assets/config.js           linki partnerskie i BuyCoffee (edytuj tylko ten plik)
 assets/app.css             skompilowany Tailwind CSS
 vendor/                    Chart.js 4.5.1 i pdfmake 0.2.23 (+ licencje, SHA256SUMS)
-kontakt.html               kontakt i reklama (jedyne miejsce z numerem telefonu)
+kontakt               kontakt i reklama (jedyne miejsce z numerem telefonu)
 404.html                   strona błędu (wyłącza przekierowanie SPA w Cloudflare Pages)
 sitemap.xml, robots.txt, llms.txt, .well-known/security.txt
 _headers                   nagłówki HTTP dla Cloudflare Pages (CSP, typy plików)

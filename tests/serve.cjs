@@ -5,6 +5,7 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascr
 http.createServer((req, res) => {
   let p = decodeURIComponent(req.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
   let f = path.join(root, p), status = 200;
+  if (!fs.existsSync(f) && fs.existsSync(f + '.html')) f += '.html';
   if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { f = path.join(root, '404.html'); status = 404; }
   let body = fs.readFileSync(f); const ext = path.extname(f);
   const h = { 'Content-Type': types[ext] || 'application/octet-stream', 'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=14400' };

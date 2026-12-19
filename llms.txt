@@ -18,12 +18,12 @@ Ostatnia aktualizacja: 2026-12-14
 ## Strony
 
 - [Kalkulator limitu, ewidencja sprzedaży i rachunek PDF](https://ewidencjasprzedazy.pl/): limit kwartalny, ewidencja, rachunek, weryfikator kasy i VAT, PIT-36, KSeF, przykłady i FAQ.
-- [Limit działalności nierejestrowanej 2026](https://ewidencjasprzedazy.pl/limit-dzialalnosci-nierejestrowanej-2026.html): skąd 10 813,50 zł, co liczy się do limitu, co po przekroczeniu.
-- [Uproszczona ewidencja sprzedaży – wzór](https://ewidencjasprzedazy.pl/uproszczona-ewidencja-sprzedazy-wzor.html): kiedy wpisywać sprzedaż, kolumny, przykład.
-- [Działalność nierejestrowana a PIT-36](https://ewidencjasprzedazy.pl/dzialalnosc-nierejestrowana-pit-36.html): rozliczenie za 2026 r. z przykładami.
-- [Rachunek w działalności nierejestrowanej](https://ewidencjasprzedazy.pl/rachunek-dzialalnosc-nierejestrowana.html): kiedy wystawić, co zawiera, KSeF.
-- [O serwisie i kontakt](https://ewidencjasprzedazy.pl/kontakt.html)
-- [Polityka prywatności i cookies](https://ewidencjasprzedazy.pl/polityka-prywatnosci.html)
+- [Limit działalności nierejestrowanej 2026](https://ewidencjasprzedazy.pl/limit-dzialalnosci-nierejestrowanej-2026): skąd 10 813,50 zł, co liczy się do limitu, co po przekroczeniu.
+- [Uproszczona ewidencja sprzedaży – wzór](https://ewidencjasprzedazy.pl/uproszczona-ewidencja-sprzedazy-wzor): kiedy wpisywać sprzedaż, kolumny, przykład.
+- [Działalność nierejestrowana a PIT-36](https://ewidencjasprzedazy.pl/dzialalnosc-nierejestrowana-pit-36): rozliczenie za 2026 r. z przykładami.
+- [Rachunek w działalności nierejestrowanej](https://ewidencjasprzedazy.pl/rachunek-dzialalnosc-nierejestrowana): kiedy wystawić, co zawiera, KSeF.
+- [O serwisie i kontakt](https://ewidencjasprzedazy.pl/kontakt)
+- [Polityka prywatności i cookies](https://ewidencjasprzedazy.pl/polityka-prywatnosci)
 
 ## Źródła
 

@@ -65,7 +65,7 @@ async function open(browser, url, opts = {}) {
     check(small.length === 0, `${name}: cele dotyku ≥ 44 px (${JSON.stringify(small.slice(0, 6))})`);
     const txt = await p.locator('body').innerText();
     check(!/579|48\s?579/.test(txt), `${name}: brak numeru telefonu na stronie głównej`);
-    check((await p.locator('a[href="/kontakt.html"]').count()) >= 2 && txt.includes('Twoja reklama tutaj') && txt.includes('bez dodatkowych kosztów dla Ciebie'), `${name}: reklama, kontakt, informacja o linkach`);
+    check((await p.locator('a[href="/kontakt"]').count()) >= 2 && txt.includes('Twoja reklama tutaj') && txt.includes('bez dodatkowych kosztów dla Ciebie'), `${name}: reklama, kontakt, informacja o linkach`);
     check((await p.evaluate(() => window.__csp)).length === 0 && p.ext.length === 0 && p.errs.length === 0, `${name}: brak błędów, naruszeń CSP i zewnętrznych żądań ${JSON.stringify([p.errs, p.ext])}`);
     await p.goto(BASE); await p.evaluate(() => scrollTo(0, 0)); await p.screenshot({ path: path.join(OUT, name + '-top.png') });
     await p.screenshot({ path: path.join(OUT, name + '-full.png'), fullPage: true });
@@ -76,9 +76,9 @@ async function open(browser, url, opts = {}) {
     const links = await q.locator('#partner-list a').evaluateAll(a => a.map(x => x.getAttribute('rel') + '|' + x.getAttribute('target')));
     check(links.length === 2 && links.every(l => l === 'sponsored noopener|_blank') && (await q.locator('#partner-box h3').innerText()) === 'Gdy przekroczysz limit' && (await q.locator('#partner-list').innerText()).includes('link partnerski / reklama'), `${name}: linki partnerskie (maks. 2, rel, etykieta)`);
     check(await q.evaluate(() => !!(document.querySelector('#alerts').compareDocumentPosition(document.querySelector('#partner-box')) & 4)), `${name}: linki pod wynikiem limitu`);
-    const k = await open(b, 'kontakt.html', vp);
+    const k = await open(b, 'kontakt', vp);
     const kt = await k.locator('body').innerText();
-    check(kt.includes('Reklama i współpraca') && kt.includes('+48 579 139 744') && k.errs.length === 0, `${name}: kontakt.html`);
+    check(kt.includes('Reklama i współpraca') && kt.includes('+48 579 139 744') && k.errs.length === 0, `${name}: kontakt`);
     await k.screenshot({ path: path.join(OUT, name + '-kontakt.png') });
     const n = await open(b, 'nie-ma.html', vp);
     check((await n.locator('h1').innerText()).includes('Nie ma takiej strony'), `${name}: strona 404`);
